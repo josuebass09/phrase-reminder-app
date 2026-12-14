@@ -1,8 +1,29 @@
 # Phrase Reminder App
 
+[![CI](https://github.com/josuebass09/phrase-reminder-app/actions/workflows/ci.yml/badge.svg)](https://github.com/josuebass09/phrase-reminder-app/actions/workflows/ci.yml)
+![React](https://img.shields.io/badge/React-149ECA?logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![PWA](https://img.shields.io/badge/PWA-5A0FC8?logo=pwa&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 The app for [phrase-reminder](https://github.com/josuebass09/phrase-reminder): save English phrases from your phone or computer, practice the ones the daily reminder brings back, and hear, translate, say aloud, fix or delete any of them. It installs on iPhone and Android from the browser.
 
 It's a React app built with Vite. It talks to the backend's API with a bearer token, because the two live on different Railway domains and browsers don't share cookies between them.
+
+## How it fits together
+
+```mermaid
+flowchart LR
+    App[React PWA<br/>this repository] -->|REST + bearer token| API[Hono API<br/>phrase-reminder]
+    API --> DB[(PostgreSQL)]
+    Cron[Reminder job<br/>every 15 min] --> DB
+    Cron -->|Web Push| Devices[Phones and computers]
+    Devices -->|tap opens Today| App
+    API -->|suggestions and explanations| LLM[Groq LLM]
+    API -->|pronunciation score| Whisper[Groq Whisper]
+    API -->|Spanish translation| MyMemory[MyMemory]
+```
 
 ## How it's laid out
 
